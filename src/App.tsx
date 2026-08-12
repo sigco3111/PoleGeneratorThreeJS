@@ -5,6 +5,7 @@ import { ChevronDown, ChevronRight, Trash2 } from 'lucide-react';
 import { StudioScene } from './components/StudioScene';
 import { ControlSlider } from './components/ui/ControlSlider';
 import { PoleData } from './types';
+import { t } from './i18n';
 
 export default function App() {
   const [keyIntensity, setKeyIntensity] = useState(150);
@@ -94,11 +95,11 @@ export default function App() {
       {/* Header */}
       <header className="h-16 border-b border-white/10 flex items-center justify-between px-8 bg-[#0d0d0d] shrink-0">
         <div className="flex items-center gap-4">
-          <span className="font-serif italic text-2xl tracking-tight text-white/90">Pole Studio</span>
-          <span className="px-2 py-0.5 border border-white/20 rounded text-[10px] uppercase tracking-widest text-white/50">v1.4.0 Professional</span>
+          <span className="font-serif italic text-2xl tracking-tight text-white/90">{t('appBrand')}</span>
+          <span className="px-2 py-0.5 border border-white/20 rounded text-[10px] uppercase tracking-widest text-white/50">{t('appVersion')}</span>
         </div>
         <div className="flex gap-6 text-[11px] uppercase tracking-[0.2em] text-white/60">
-          <span className="text-white border-b border-white/40 pb-1 cursor-pointer">Viewport</span>
+          <span className="text-white border-b border-white/40 pb-1 cursor-pointer">{t('navViewport')}</span>
         </div>
       </header>
 
@@ -109,15 +110,15 @@ export default function App() {
             {/* Path Designer Section */}
             <section className="mb-8 pb-6 border-b border-white/5">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="font-serif italic text-lg text-white/80">Path Designer</h2>
+                <h2 className="font-serif italic text-lg text-white/80">{t('pathDesigner')}</h2>
               </div>
 
               {isPlacementMode ? (
                 <div className="p-3 bg-white/5 border border-white/10 rounded-sm">
                   <div className="flex justify-between items-center mb-2">
-                    <span className="text-[9px] uppercase tracking-wider text-white/40">Active Draft</span>
+                    <span className="text-[9px] uppercase tracking-wider text-white/40">{t('activeDraft')}</span>
                     <span className="text-[10px] font-mono font-bold bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded">
-                      {drawPoints.length} Point{drawPoints.length !== 1 ? 's' : ''}
+                      {drawPoints.length}{t('pointsSuffix')}
                     </span>
                   </div>
                   {drawPoints.length > 0 ? (
@@ -127,51 +128,51 @@ export default function App() {
                         onClick={handleFinishDraw}
                         className="w-full py-1.5 bg-blue-600 hover:bg-blue-500 text-[10px] text-white uppercase font-bold tracking-wider rounded transition-colors cursor-pointer"
                       >
-                        Finish Path & Spawn
+                        {t('finishPathSpawn')}
                       </button>
                       <button
                         type="button"
                         onClick={handleClearDraw}
                         className="w-full py-1 border border-red-500/30 hover:border-red-500 hover:bg-red-500/10 text-[9px] text-red-400 uppercase font-semibold tracking-wider rounded transition-colors cursor-pointer"
                       >
-                        Clear Draft
+                        {t('clearDraft')}
                       </button>
                     </div>
                   ) : (
                     <div className="text-[9px] text-white/30 italic text-center py-3 bg-white/5 rounded border border-dashed border-white/5">
-                      Left-click on the 3D ground grid to start placing points
+                      {t('draftHint')}
                     </div>
                   )}
                 </div>
               ) : (
                 <div className="p-3 bg-white/[0.02] border border-white/5 rounded-sm text-center text-[10px] text-white/40 italic">
-                  Selection Mode active.<br />Click on any pole on the 3D scene to translate it using the 3D Gizmo.
+                  {(() => { const parts = t('selectionModeHint').split('\n'); return <>{parts.map((p, i) => <span key={i}>{p}<br /></span>)}</>; })()}
                 </div>
               )}
             </section>
 
              {/* Lighting Setup */}
             <section>
-              <h2 className="font-serif italic text-lg mb-4 text-white/80">Lighting Setup</h2>
-              
-              <ControlSlider 
-                label="01. Key Light" 
-                value={keyIntensity} 
-                onChange={setKeyIntensity} 
+              <h2 className="font-serif italic text-lg mb-4 text-white/80">{t('lightingSetup')}</h2>
+
+              <ControlSlider
+                label={t('keyLight')}
+                value={keyIntensity}
+                onChange={setKeyIntensity}
                 temp="5600K"
                 size="1.2m"
               />
-              <ControlSlider 
-                label="02. Fill Light" 
-                value={fillIntensity} 
-                onChange={setFillIntensity} 
+              <ControlSlider
+                label={t('fillLight')}
+                value={fillIntensity}
+                onChange={setFillIntensity}
                 temp="4200K"
                 size="3.5m"
               />
-              <ControlSlider 
-                label="03. Back Light" 
-                value={backIntensity} 
-                onChange={setBackIntensity} 
+              <ControlSlider
+                label={t('backLight')}
+                value={backIntensity}
+                onChange={setBackIntensity}
                 temp="7000K"
                 size="0.45"
                 max={300}
@@ -180,7 +181,7 @@ export default function App() {
           </div>
 
           <div className="pt-8">
-            <button 
+            <button
               onClick={() => {
                 setKeyIntensity(150);
                 setFillIntensity(80);
@@ -197,7 +198,7 @@ export default function App() {
               }}
               className="w-full py-4 border border-white/20 text-[11px] uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-all duration-300 cursor-pointer"
             >
-              Reset Studio Default
+              {t('resetStudioDefault')}
             </button>
           </div>
         </aside>
@@ -233,18 +234,18 @@ export default function App() {
             }`}
           >
             {/* Right Panel Header */}
-            <div 
+            <div
               className="h-12 px-4 flex items-center justify-between border-b border-white/10 bg-white/5 cursor-pointer select-none shrink-0"
               onClick={() => setIsRightPanelCollapsed(!isRightPanelCollapsed)}
             >
               <div className="flex items-center gap-2 overflow-hidden">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse shrink-0"></span>
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-white/90 truncate">
-                  {isRightPanelCollapsed ? `Studio Setup (${poles.length})` : 'Studio Setup'}
+                  {isRightPanelCollapsed ? `${t('studioSetup')} (${poles.length})` : t('studioSetup')}
                 </span>
               </div>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className="text-white/60 hover:text-white transition-colors cursor-pointer"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -263,14 +264,14 @@ export default function App() {
             {!isRightPanelCollapsed && (
               <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
                 {/* Cable Properties Section */}
-                <div 
+                <div
                   className={`border rounded-sm transition-all duration-200 ${
-                    isCableExpanded 
-                      ? 'bg-white/5 border-white/15 p-3' 
+                    isCableExpanded
+                      ? 'bg-white/5 border-white/15 p-3'
                       : 'bg-white/[0.02] border-white/5 hover:border-white/10 p-2.5'
                   }`}
                 >
-                  <div 
+                  <div
                     className="flex items-center justify-between cursor-pointer select-none"
                     onClick={() => setIsCableExpanded(!isCableExpanded)}
                   >
@@ -281,44 +282,44 @@ export default function App() {
                         <ChevronRight size={12} className="text-white/40 shrink-0" />
                       )}
                       <span className="text-[10px] uppercase tracking-wider font-semibold text-white/90 truncate flex items-center gap-1.5">
-                        🔌 Cable Properties
+                        {t('cableProperties')}
                       </span>
                     </div>
                   </div>
 
                   {isCableExpanded && (
                     <div className="mt-3 pt-3 border-t border-white/5 space-y-4 animate-fade-in">
-                      <ControlSlider 
-                        label="Cable Thickness" 
-                        value={cableRadius * 100} 
-                        onChange={(val) => setCableRadius(val / 100)} 
+                      <ControlSlider
+                        label={t('cableThickness')}
+                        value={cableRadius * 100}
+                        onChange={(val) => setCableRadius(val / 100)}
                         min={100}
                         max={1000}
                         size={`${cableRadius.toFixed(2)}px`}
                       />
-                      <ControlSlider 
-                        label="Short Cables Sag" 
-                        value={shortCableLooseness * 100} 
-                        onChange={(val) => setShortCableLooseness(val / 100)} 
+                      <ControlSlider
+                        label={t('shortCablesSag')}
+                        value={shortCableLooseness * 100}
+                        onChange={(val) => setShortCableLooseness(val / 100)}
                         min={0}
                         max={300}
-                        size={shortCableLooseness === 0 ? "0.00 (Straight)" : `${shortCableLooseness.toFixed(2)}x`}
+                        size={shortCableLooseness === 0 ? t('straightIndicator') : `${shortCableLooseness.toFixed(2)}x`}
                       />
-                      <ControlSlider 
-                        label="Long Cables Sag" 
-                        value={longCableLooseness * 100} 
-                        onChange={(val) => setLongCableLooseness(val / 100)} 
+                      <ControlSlider
+                        label={t('longCablesSag')}
+                        value={longCableLooseness * 100}
+                        onChange={(val) => setLongCableLooseness(val / 100)}
                         min={0}
                         max={300}
-                        size={longCableLooseness === 0 ? "0.00 (Straight)" : `${longCableLooseness.toFixed(2)}x`}
+                        size={longCableLooseness === 0 ? t('straightIndicator') : `${longCableLooseness.toFixed(2)}x`}
                       />
-                      <ControlSlider 
-                        label="Inter-pole Wires Sag" 
-                        value={interPoleSag * 100} 
-                        onChange={(val) => setInterPoleSag(val / 100)} 
+                      <ControlSlider
+                        label={t('interPoleWiresSag')}
+                        value={interPoleSag * 100}
+                        onChange={(val) => setInterPoleSag(val / 100)}
                         min={0}
                         max={400}
-                        size={interPoleSag === 0 ? "0.00 (Straight)" : `${interPoleSag.toFixed(2)}x`}
+                        size={interPoleSag === 0 ? t('straightIndicator') : `${interPoleSag.toFixed(2)}x`}
                       />
                     </div>
                   )}
@@ -327,7 +328,7 @@ export default function App() {
                 {/* Header Actions & Poles List */}
                 <div className="flex items-center justify-between mb-1 pb-1 border-b border-white/5 pt-1">
                   <span className="text-[9px] uppercase tracking-wider text-white/40">
-                    {poles.length} active pole{poles.length !== 1 ? 's' : ''}
+                    {poles.length}{t('activePoles')}{poles.length !== 1 ? t('pointsSuffix') : ''}
                   </span>
                   {poles.length > 0 && (
                     <button
@@ -337,7 +338,7 @@ export default function App() {
                       }}
                       className="px-2 py-0.5 bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500 hover:text-white rounded text-[8px] uppercase tracking-wider font-semibold transition-all cursor-pointer"
                     >
-                      Clear All
+                      {t('clearAll')}
                     </button>
                   )}
                 </div>
@@ -345,7 +346,7 @@ export default function App() {
                 {/* Poles List */}
                 {poles.length === 0 ? (
                   <div className="text-center py-6 px-4 border border-dashed border-white/10 rounded bg-white/5 text-[10px] text-white/40 italic">
-                    No poles placed yet.<br />Use "Path Drawing" mode on the left to spawn.
+                    {(() => { const parts = t('noPolesYet').split('\n'); return <>{parts.map((p, i) => <span key={i}>{p}<br /></span>)}</>; })()}
                   </div>
                 ) : (
                   poles.map((pole) => {
@@ -400,7 +401,7 @@ export default function App() {
                               setExpandedPoles(newExpanded);
                             }}
                             className="p-1 hover:bg-white/10 rounded text-red-400/60 hover:text-red-400 transition-colors cursor-pointer shrink-0"
-                            title="Remove Pole"
+                            title={t('removePole')}
                           >
                             <Trash2 size={11} />
                           </button>
@@ -412,7 +413,7 @@ export default function App() {
                             {/* Connection Target Dropdown */}
                             <div>
                               <div className="flex justify-between items-center mb-1">
-                                <label className="text-[9px] text-white/40 uppercase tracking-wider font-semibold">Connect To</label>
+                                <label className="text-[9px] text-white/40 uppercase tracking-wider font-semibold">{t('connectTo')}</label>
                               </div>
                               <select
                                 value={pole.connectedPoleId || ''}
@@ -422,7 +423,7 @@ export default function App() {
                                 }}
                                 className="w-full bg-black/40 border border-white/10 rounded px-2 py-1 text-[10px] text-white/95 focus:outline-none focus:border-blue-500/80 transition-colors cursor-pointer"
                               >
-                                <option value="" className="bg-[#0f0f0f] text-white/50">(None - Unconnected)</option>
+                                <option value="" className="bg-[#0f0f0f] text-white/50">{t('unconnectedOption')}</option>
                                 {poles
                                   .filter((other) => other.id !== pole.id)
                                   .map((other) => (
@@ -436,18 +437,18 @@ export default function App() {
                             {/* X Position slider */}
                             <div>
                               <div className="flex justify-between text-[9px] text-white/40 mb-1">
-                                <span>X Position</span>
-                                <span className="font-mono text-white/80">{pole.x.toFixed(1)}m</span>
+                                <span>{t('xPosition')}</span>
+                                <span className="font-mono text-white/80">{pole.x.toFixed(1)}{t('unitMeter')}</span>
                               </div>
                               <div className="relative w-full h-1 bg-white/10 rounded-full">
-                                <div 
-                                  className="absolute h-full bg-blue-500 rounded-full" 
+                                <div
+                                  className="absolute h-full bg-blue-500 rounded-full"
                                   style={{ left: `${((pole.x + 20) / 40) * 100}%`, width: '4px' }}
                                 ></div>
-                                <input 
-                                  type="range" 
-                                  min="-20" 
-                                  max="20" 
+                                <input
+                                  type="range"
+                                  min="-20"
+                                  max="20"
                                   step="0.5"
                                   value={pole.x}
                                   onChange={(e) => {
@@ -462,18 +463,18 @@ export default function App() {
                             {/* Y Position (Elevation) slider */}
                             <div>
                               <div className="flex justify-between text-[9px] text-white/40 mb-1">
-                                <span>Y Elevation</span>
-                                <span className="font-mono text-white/80">{pole.y.toFixed(1)}m</span>
+                                <span>{t('yElevation')}</span>
+                                <span className="font-mono text-white/80">{pole.y.toFixed(1)}{t('unitMeter')}</span>
                               </div>
                               <div className="relative w-full h-1 bg-white/10 rounded-full">
-                                <div 
-                                  className="absolute h-full bg-blue-400 rounded-full" 
+                                <div
+                                  className="absolute h-full bg-blue-400 rounded-full"
                                   style={{ left: `${((pole.y + 10) / 20) * 100}%`, width: '4px' }}
                                 ></div>
-                                <input 
-                                  type="range" 
-                                  min="-10" 
-                                  max="10" 
+                                <input
+                                  type="range"
+                                  min="-10"
+                                  max="10"
                                   step="0.5"
                                   value={pole.y}
                                   onChange={(e) => {
@@ -488,18 +489,18 @@ export default function App() {
                             {/* Z Position slider */}
                             <div>
                               <div className="flex justify-between text-[9px] text-white/40 mb-1">
-                                <span>Z Position</span>
-                                <span className="font-mono text-white/80">{pole.z.toFixed(1)}m</span>
+                                <span>{t('zPosition')}</span>
+                                <span className="font-mono text-white/80">{pole.z.toFixed(1)}{t('unitMeter')}</span>
                               </div>
                               <div className="relative w-full h-1 bg-white/10 rounded-full">
-                                <div 
-                                  className="absolute h-full bg-emerald-500 rounded-full" 
+                                <div
+                                  className="absolute h-full bg-emerald-500 rounded-full"
                                   style={{ left: `${((pole.z + 10) / 20) * 100}%`, width: '4px' }}
                                 ></div>
-                                <input 
-                                  type="range" 
-                                  min="-10" 
-                                  max="10" 
+                                <input
+                                  type="range"
+                                  min="-10"
+                                  max="10"
                                   step="0.5"
                                   value={pole.z}
                                   onChange={(e) => {
@@ -514,8 +515,8 @@ export default function App() {
                             {/* Y Rotation slider */}
                             <div>
                               <div className="flex justify-between text-[9px] text-white/40 mb-1">
-                                <span>Y Rotation</span>
-                                <span className="font-mono text-white/80">{(pole.rotationY || 0).toFixed(0)}°</span>
+                                <span>{t('yRotation')}</span>
+                                <span className="font-mono text-white/80">{(pole.rotationY || 0).toFixed(0)}{t('unitDegree')}</span>
                               </div>
                               <div className="relative w-full h-1 bg-white/10 rounded-full">
                                 <div 
@@ -551,12 +552,12 @@ export default function App() {
           <div className="absolute bottom-6 right-6 pointer-events-none">
             <div className="flex items-center gap-4 bg-black/40 backdrop-blur-md p-4 border border-white/5 rounded-lg">
               <div className="flex flex-col">
-                <span className="text-[9px] text-white/30 uppercase tracking-tighter">Camera Focal Length</span>
+                <span className="text-[9px] text-white/30 uppercase tracking-tighter">{t('cameraFocalLength')}</span>
                 <span className="text-xs font-mono">35.00mm</span>
               </div>
               <div className="w-[1px] h-6 bg-white/10"></div>
               <div className="flex flex-col">
-                <span className="text-[9px] text-white/30 uppercase tracking-tighter">ISO Speed</span>
+                <span className="text-[9px] text-white/30 uppercase tracking-tighter">{t('isoSpeed')}</span>
                 <span className="text-xs font-mono">800</span>
               </div>
             </div>
@@ -577,7 +578,7 @@ export default function App() {
                   : 'text-white/40 hover:text-white border border-transparent'
               }`}
             >
-              ✏️ Path Drawing
+              {t('pathDrawingMode')}
             </button>
             <button
               type="button"
@@ -593,7 +594,7 @@ export default function App() {
                   : 'text-white/40 hover:text-white border border-transparent'
               }`}
             >
-              🔍 Selection Mode
+              {t('selectionMode')}
             </button>
           </div>
 
@@ -609,14 +610,14 @@ export default function App() {
       {/* Bottom Status Bar */}
       <footer className="h-10 bg-[#0d0d0d] border-t border-white/10 flex items-center justify-between px-8 text-[10px] text-white/40 tracking-wide shrink-0">
         <div className="flex gap-6">
-          <span>SCENE: MULTI_POLE_STUDIO</span>
-          <span>POLES: {String(poles.length).padStart(3, '0')}</span>
-          <span>LIGHTS: 003</span>
+          <span>{t('sceneLabel')}: {t('sceneMultiPoleStudio')}</span>
+          <span>{t('polesLabel')}: {String(poles.length).padStart(3, '0')}</span>
+          <span>{t('lightsLabel')}: {t('lightsCount')}</span>
         </div>
         <div className="flex gap-4">
           <span className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
-            RENDER ENGINE: CYCLES_OPTIX
+            {t('renderEngine')}: {t('renderEngineCyclesOptix')}
           </span>
         </div>
       </footer>

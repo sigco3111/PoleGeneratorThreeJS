@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '../../i18n';
 
 export interface SliderProps {
   label: string;
@@ -12,16 +13,16 @@ export interface SliderProps {
 
 export function ControlSlider({ label, value, onChange, min = 0, max = 200, temp, size }: SliderProps) {
   const percentage = ((value - min) / (max - min)) * 100;
-  
+
   const extraDetails: string[] = [];
   if (temp) {
-    extraDetails.push(`Temp: ${temp}`);
+    extraDetails.push(`${t('tempUnit')}: ${temp}`);
   }
   if (size) {
     if (size.includes('px')) {
-      extraDetails.push(`Radius: ${size}`);
+      extraDetails.push(`${t('radiusUnit')}: ${size}`);
     } else if (size.includes('m')) {
-      extraDetails.push(`Size: ${size}`);
+      extraDetails.push(`${t('sizeUnit')}: ${size}`);
     } else {
       // Use clean label or display directly
       extraDetails.push(size);
