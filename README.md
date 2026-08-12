@@ -1,4 +1,4 @@
-# ⚡ PoleGeneratorThreeJS — 폴 배치 스튜디오 (한국어 한글판)
+# ⚡ PoleGeneratorThreeJS — 폴 배치 스튜디오
 
 **React + Three.js + R3F** 기반의 **폴 배치 시뮬레이터** 입니다. 다이나믹 폴 모델을 3D 그리드에 배치하고, 조명 / 케이블 / 폴간 연결을 실시간으로 설정할 수 있는 스타일라이즈드 스튜디오 환경입니다.
 
