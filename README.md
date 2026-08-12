@@ -8,7 +8,7 @@
 
 | 항목 | URL |
 |---|---|
-| 🌐 **라이브 데모** | **<https://polegeneratortwothreejs.vercel.app>** |
+| 🌐 **라이브 데모** | **<https://sigco3111.github.io/PoleGeneratorThreeJS>** |
 | 📦 **이 저장소 (한국어 fork)** | <https://github.com/sigco3111/PoleGeneratorThreeJS> |
 | ⭐ **원본 저장소 (출처)** | <https://github.com/achrefelouafi/PoleGeneratorThreeJS> |
 | 🤖 **원본 AI Studio 앱** | <https://ai.studio/apps/976fe75d-7bb9-45df-bb6d-542a4305b79f> |
@@ -19,7 +19,7 @@
 
 ## ✨ 라이브 데모 둘러보기
 
-브라우저에서 **<https://polegeneratortwothreejs.vercel.app>** 을 열면 즉시 폴 배치 스튜디오를 만날 수 있습니다.
+브라우저에서 **<https://sigco3111.github.io/PoleGeneratorThreeJS>** 을 열면 즉시 폴 배치 스튜디오를 만날 수 있습니다.
 
 **조작 방법**
 
@@ -68,7 +68,7 @@
 - **🔄 이중 언어 지원** — `src/i18n.ts` 모듈로 한국어 / 영어 토글 가능
 - **🛡️ 식별자 침투 0건** — React 상태 / Three.js 객체 / TypeScript 타입 / GLTF 식별자 모두 원본 그대로 보존
 - **✅ TypeScript + Vite 빌드 통과** — 2246 modules, 1.27MB / 351KB gzip
-- **🚀 Vercel 프로덕션 배포** — `<https://polegeneratortwothreejs.vercel.app>`
+- **🚀 Vercel 프로덕션 배포** — `<https://sigco3111.github.io/PoleGeneratorThreeJS>`
 
 ### 한국어화 번역 매핑 예시
 
@@ -288,7 +288,7 @@ extraDetails.push(`${t('sizeUnit')}: ${size}`);     // "크기: 1.2m"
 
 ### 6️⃣ Vercel 자동 도메인 사용
 
-CLI 가 준 첫 URL (`polegeneratortwothreejs-lkjry50hb-...`) 은 Production Deployment Protection SSO 가드가 걸려 302 → 로그인 리다이렉트. **자동 할당된 production 도메인** (`polegeneratortwothreejs.vercel.app`) 은 보호 없음.
+CLI 가 준 첫 URL (`polegeneratortwothreejs-lkjry50hb-...`) 은 Production Deployment Protection SSO 가드가 걸려 302 → 로그인 리다이렉트. **자동 할당된 production 도메인** (`sigco3111.github.io/PoleGeneratorThreeJS`) 은 보호 없음.
 
 ---
 
@@ -370,6 +370,6 @@ SOFTWARE.
 | **원본 HEAD** | (원본 저장소 마지막 커밋) |
 | **한국어 fork HEAD** | `2f7c4c8` (feat: 한글화 + i18n.ts) |
 | **배포 플랫폼** | Vercel |
-| **라이브 도메인** | <https://polegeneratortwothreejs.vercel.app> |
+| **라이브 도메인** | <https://sigco3111.github.io/PoleGeneratorThreeJS> |
 
 ⚡ **즐거운 폴 배치 되세요!**
