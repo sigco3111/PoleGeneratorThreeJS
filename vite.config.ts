@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    // GitHub Pages basePath — uppercase repo name (GitHub Pages is case-sensitive)
+    base: '/PoleGeneratorThreeJS/',
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
